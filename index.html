@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#80cef2" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="早晨資訊" />
+    <title>早晨天氣與 2X</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="sky-decor" aria-hidden="true">
+      <span class="cloud cloud-one"></span>
+      <span class="cloud cloud-two"></span>
+      <span class="sun"></span>
+    </div>
+    <main class="dashboard">
+      <header class="topbar">
+        <p class="eyebrow" id="dateLabel">正在載入日期</p>
+        <div class="clock" id="clock" aria-label="現在時間">--:--</div>
+      </header>
+
+      <section class="card weather-card" aria-labelledby="weatherTitle">
+        <img
+          class="card-character peppa-character"
+          id="peppaCharacter"
+          src="assets/weather-8/peppa/sunny.png"
+          alt=""
+        />
+        <h2 class="visually-hidden" id="weatherTitle">今日天氣</h2>
+
+        <div class="weather-main">
+          <div class="temperature">
+            <span id="temperature">--</span><span class="degree">°</span>
+          </div>
+          <div class="weather-summary">
+            <div class="weather-status-line">
+              <strong id="weatherSummary">正在讀取天氣</strong>
+              <div class="warning hidden" id="warningBox" aria-label="特別天氣警報">
+                <div class="warning-badges" id="warningBadges"></div>
+              </div>
+            </div>
+            <span id="stationName">尋找最近測溫站</span>
+          </div>
+        </div>
+
+        <div class="weather-details">
+          <p class="forecast" id="forecast">正在取得天文台預報⋯</p>
+        </div>
+      </section>
+
+      <section class="card bus-card" aria-labelledby="busTitle">
+        <img class="card-character george-bus-character" src="assets/george-bus.png" alt="" />
+        <div class="card-heading">
+          <div class="route-badge"><span>2X</span></div>
+          <div class="route-heading">
+            <p class="eyebrow">城巴 · 鯉景灣</p>
+            <div class="route-title-line">
+              <h2 id="busTitle">往嘉亨灣</h2>
+              <span class="live-dot">即時</span>
+            </div>
+          </div>
+        </div>
+
+        <ol class="eta-list" id="etaList" aria-live="polite">
+          <li class="eta-row loading-row">正在讀取到站時間⋯</li>
+        </ol>
+      </section>
+
+      <footer>
+        <div>
+          <span class="refresh-dot"></span>
+          <span id="lastUpdated">正在更新</span>
+        </div>
+        <button id="refreshButton" type="button">立即更新</button>
+      </footer>
+
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

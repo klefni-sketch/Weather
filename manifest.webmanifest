@@ -1,0 +1,11 @@
+{
+  "name": "早晨天氣與 2X",
+  "short_name": "早晨資訊",
+  "description": "香港天氣及城巴 2X 鯉景灣即時到站資訊",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#80cef2",
+  "theme_color": "#80cef2",
+  "lang": "zh-Hant",
+  "icons": []
+}
