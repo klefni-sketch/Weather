@@ -126,11 +126,13 @@ button {
 .dashboard {
   position: relative;
   z-index: 1;
+  display: flex;
   width: min(100%, 480px);
   height: 100vh;
   height: 100dvh;
   margin: 0 auto;
   padding: max(10px, env(safe-area-inset-top)) 14px max(8px, env(safe-area-inset-bottom));
+  flex-direction: column;
   overflow: hidden;
 }
 
@@ -144,6 +146,7 @@ footer,
 }
 
 .topbar {
+  flex: 0 0 auto;
   justify-content: space-between;
   min-height: 57px;
   margin-bottom: 12px;
@@ -203,6 +206,8 @@ h2 {
 
 .card {
   position: relative;
+  min-height: 0;
+  flex: 1 1 0;
   margin-bottom: 12px;
   padding: 14px 16px;
   overflow: hidden;
@@ -213,7 +218,7 @@ h2 {
 }
 
 .weather-card {
-  padding-right: 27%;
+  padding: 18px 50% 18px 20px;
 }
 
 .card-heading {
@@ -231,30 +236,32 @@ h2 {
 }
 
 .peppa-character {
-  top: 8px;
-  right: 4px;
-  width: 25%;
-  height: calc(100% - 16px);
+  top: 6px;
+  right: 0;
+  width: 50%;
+  height: calc(100% - 12px);
   object-position: center;
 }
 
 .george-bus-character {
   top: 14px;
-  right: 8px;
-  width: 142px;
-  height: 94px;
+  right: 7px;
+  width: 190px;
+  height: 142px;
 }
 
 .weather-main {
-  gap: 5px;
-  margin: 3px 0 6px;
-  padding-top: 3px;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 0 0 8px;
+  padding-top: 4px;
+  flex-direction: column;
 }
 
 .temperature {
-  min-width: 104px;
   color: var(--pink-dark);
-  font-size: 82px;
+  font-size: 78px;
   font-variant-numeric: tabular-nums;
   font-weight: 900;
   letter-spacing: -0.09em;
@@ -263,35 +270,31 @@ h2 {
 
 .degree {
   position: relative;
-  top: -30px;
+  top: -28px;
   margin-left: 3px;
   color: #e98829;
-  font-size: 27px;
+  font-size: 25px;
   font-weight: 900;
-}
-
-.weather-summary {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 3px;
 }
 
 .weather-status-line {
   display: flex;
+  min-height: 36px;
+  max-width: 100%;
   align-items: center;
-  gap: 7px;
 }
 
-.weather-summary strong {
+.weather-status-line strong {
   color: #3d6fa5;
-  font-size: 30px;
+  font-size: 31px;
   line-height: 1.1;
 }
 
-.weather-summary span {
+.station-name {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 .weather-details {
@@ -299,58 +302,62 @@ h2 {
 }
 
 .forecast {
-  display: -webkit-box;
-  overflow: hidden;
+  display: block;
   color: #53637a;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.4;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 .warning {
-  margin: 0;
+  display: block;
+  width: 100%;
+  min-height: 29px;
+  margin: 2px 0 3px;
   flex: 0 0 auto;
 }
 
 .warning-badges {
+  flex-wrap: wrap;
   display: flex;
-  gap: 5px;
-  justify-content: flex-end;
+  gap: 3px;
+  justify-content: flex-start;
 }
 
 .warning-badge {
   display: block;
-  width: 30px;
-  height: 30px;
+  width: 27px;
+  height: 27px;
   object-fit: contain;
 }
 
 .bus-card {
-  padding: 13px 16px 5px;
+  display: flex;
+  padding: 18px;
+  flex-direction: column;
 }
 
 .bus-card .card-heading {
-  min-height: 70px;
-  justify-content: flex-start;
-  margin-bottom: 5px;
-  padding-right: 138px;
+  min-height: 0;
+  flex: 0 0 42%;
+  justify-content: center;
+  margin: 0;
+  padding-right: 176px;
 }
 
 .route-badge {
   position: relative;
   display: grid;
-  width: 70px;
-  height: 58px;
-  flex: 0 0 70px;
+  width: 78px;
+  height: 70px;
+  flex: 0 0 78px;
   place-items: center;
   border: 3px solid #e7a900;
   border-radius: 13px 13px 9px 9px;
   background: var(--yellow);
   color: #344158;
-  font-size: 26px;
+  font-size: 30px;
   font-weight: 900;
   box-shadow: inset 0 -7px 0 #ffc523;
 }
@@ -359,8 +366,8 @@ h2 {
 .route-badge::after {
   position: absolute;
   bottom: -6px;
-  width: 11px;
-  height: 11px;
+  width: 15px;
+  height: 15px;
   border: 3px solid #fff;
   border-radius: 50%;
   background: #53637a;
@@ -368,11 +375,11 @@ h2 {
 }
 
 .route-badge::before {
-  left: 6px;
+  left: 9px;
 }
 
 .route-badge::after {
-  right: 6px;
+  right: 9px;
 }
 
 .route-badge span {
@@ -381,25 +388,19 @@ h2 {
 }
 
 .route-heading {
-  margin-left: 12px;
+  margin-left: 10px;
 }
 
-.route-title-line {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.route-title-line h2 {
+.route-heading h2 {
+  white-space: nowrap;
   font-size: 25px;
 }
 
 .live-dot {
-  position: static;
-  z-index: auto;
-  margin-left: 0;
+  display: block;
+  margin-top: 5px;
   color: #399f51;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 900;
 }
 
@@ -414,32 +415,39 @@ h2 {
 }
 
 .eta-list {
+  display: flex;
+  min-height: 0;
   margin: 0;
   padding: 0;
+  flex: 1 1 58%;
+  flex-direction: column;
+  justify-content: center;
   list-style: none;
 }
 
 .eta-row {
-  min-height: 59px;
+  width: 100%;
+  min-height: 64px;
+  flex: 1 1 0;
   border-top: 2px dashed #dce6ef;
 }
 
 .eta-order {
   display: grid;
-  width: 28px;
-  height: 28px;
-  margin-right: 7px;
+  width: 34px;
+  height: 34px;
+  margin-right: 10px;
   place-items: center;
   border-radius: 50%;
   background: #e7f4ff;
   color: #4a86bd;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 900;
 }
 
 .eta-time {
   color: #344158;
-  font-size: 25px;
+  font-size: 31px;
   font-variant-numeric: tabular-nums;
   font-weight: 900;
 }
@@ -447,7 +455,7 @@ h2 {
 .eta-minutes {
   margin-left: auto;
   color: var(--pink-dark);
-  font-size: 21px;
+  font-size: 27px;
   font-variant-numeric: tabular-nums;
   font-weight: 900;
 }
@@ -467,10 +475,12 @@ h2 {
 }
 
 footer {
+  min-height: 34px;
+  flex: 0 0 auto;
   justify-content: space-between;
   padding: 5px 7px 0;
   color: #315e67;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
 }
 
@@ -507,6 +517,66 @@ footer button {
   border: 0;
 }
 
+@media (max-width: 420px) {
+  .dashboard {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .weather-card {
+    padding-right: 50%;
+    padding-left: 15px;
+  }
+
+  .temperature {
+    min-width: 82px;
+    font-size: 70px;
+  }
+
+  .weather-status-line strong {
+    font-size: 28px;
+  }
+
+  .station-name {
+    font-size: 11px;
+  }
+
+  .forecast {
+    font-size: 15px;
+    line-height: 1.48;
+  }
+
+  .bus-card .card-heading {
+    justify-content: center;
+    padding-right: 128px;
+  }
+
+  .george-bus-character {
+    right: 3px;
+    width: 150px;
+    height: 126px;
+  }
+
+  .route-badge {
+    width: 70px;
+    height: 66px;
+    flex-basis: 70px;
+    font-size: 28px;
+  }
+
+  .route-heading {
+    margin-left: 8px;
+  }
+
+  .route-heading h2 {
+    font-size: 22px;
+  }
+
+  .live-dot {
+    font-size: 13px;
+  }
+}
+
 @media (max-height: 740px) {
   .dashboard {
     padding-top: max(7px, env(safe-area-inset-top));
@@ -523,7 +593,7 @@ footer button {
   }
 
   .weather-card {
-    padding-right: 27%;
+    padding-right: 43%;
   }
 
   .weather-main {
@@ -534,17 +604,50 @@ footer button {
     font-size: 52px;
   }
 
+  .weather-status-line strong {
+    font-size: 21px;
+  }
+
+  .forecast {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
   .eta-row {
     min-height: 37px;
   }
 
   .george-bus-character {
-    width: 124px;
-    height: 82px;
+    width: 138px;
+    height: 96px;
   }
 
   .bus-card .card-heading {
-    min-height: 67px;
-    padding-right: 120px;
+    min-height: 0;
+    padding-right: 128px;
+  }
+
+  .route-badge {
+    width: 70px;
+    height: 58px;
+    flex-basis: 70px;
+    font-size: 26px;
+  }
+
+  .route-title-line h2 {
+    font-size: 25px;
+  }
+
+  .eta-order {
+    width: 28px;
+    height: 28px;
+  }
+
+  .eta-time {
+    font-size: 25px;
+  }
+
+  .eta-minutes {
+    font-size: 21px;
   }
 }
